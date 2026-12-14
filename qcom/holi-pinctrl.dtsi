@@ -7,7 +7,6 @@
 		#gpio-cells = <2>;
 		interrupt-controller;
 		#interrupt-cells = <2>;
-		qcom,gpios-reserved = <13 14 15 16 45 46 56 57>;
 		wakeup-parent = <&mpm>;
 
 		qupv3_se0_i2c_pins: qupv3_se0_i2c_pins {
@@ -324,6 +323,34 @@
 					pins = "gpio27", "gpio28";
 					drive-strength = <2>;
 					bias-disable;
+				};
+			};
+		};
+
+		/* IR Bringup */
+		qupv3_se7_spi_pins: qupv3_se7_spi_pins {
+			qupv3_se7_spi_active: qupv3_se7_spi_active {
+				mux {
+					pins = "gpio27", "gpio28";
+					function = "qup11_f1";
+				};
+				config {
+					pins = "gpio27", "gpio28";
+					drive-strength = <6>;
+					bias-disable;
+				};
+			};
+			qupv3_se7_spi_sleep: qupv3_se7_spi_sleep {
+				mux {
+					pins = "gpio27", "gpio28";
+					function = "gpio";
+				};
+				config {
+					pins = "gpio27", "gpio28";
+					drive-strength = <6>;
+					/* bias-disable; */
+					bias-pull-down;
+					output-low;
 				};
 			};
 		};

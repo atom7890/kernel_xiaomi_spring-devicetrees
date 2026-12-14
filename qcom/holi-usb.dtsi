@@ -73,7 +73,7 @@
 			interrupt-parent = <&intc>;
 
 			interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH>;
-			usb-phy = <&qusb2_phy0>, <&usb_qmp_dp_phy>;
+			usb-phy = <&qusb2_phy0>, <&usb_nop_phy>;
 			tx-fifo-resize;
 			snps,disable-clk-gating;
 			snps,is-utmi-l1-suspend;
@@ -84,7 +84,7 @@
 			snps,has-lpm-erratum;
 			snps,hird-threshold = /bits/ 8 <0x10>;
 			snps,usb3_lpm_capable;
-			maximum-speed = "super-speed";
+			maximum-speed = "high-speed";
 			dr_mode = "peripheral";
 			usb-role-switch;
 		};
@@ -183,6 +183,7 @@
 		compatible = "qcom,usb-ssphy-qmp-dp-combo";
 		reg = <0x1630000 0x3000>;
 		reg-names = "qmp_phy_base";
+		status = "disabled";
 		vdd-supply = <&L16A>;
 		qcom,vdd-voltage-level = <0 880000 880000>;
 		core-supply = <&L22A>;
@@ -329,6 +330,7 @@
 
 	usb_nop_phy: usb_nop_phy {
 		compatible = "usb-nop-xceiv";
+		status = "okay";
 	};
 
 	usb_audio_qmi_dev {

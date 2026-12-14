@@ -17,7 +17,7 @@
 	#address-cells = <2>;
 	#size-cells = <2>;
 	chosen {
-		bootargs = "loglevel=6 log_buf_len=256K swiotlb=noforce kernel.panic_on_rcu_stall=1 rcupdate.rcu_expedited=1 fw_devlink.strict=1 service_locator.enable=1 rcu_nocbs=0-7 kpti=off irqaffinity=0-1 nosoftlockup cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc cgroup.memory=nokmem,nosocket printk.console_no_auto_verbose=1 kasan=off loop.max_part=7 can.stats_timer=0 ftrace_dump_on_oops ufshcd-core.use_mcq_mode=n firmware_class.path=/vendor/firmware_mnt/image pcie_ports=compat disable_dma32=on";
+		bootargs = "swiotlb=noforce kernel.panic_on_rcu_stall=1 rcupdate.rcu_expedited=1 fw_devlink.strict=1 service_locator.enable=1 rcu_nocbs=0-7 kpti=off irqaffinity=0-1 nosoftlockup cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc cgroup.memory=nokmem,nosocket printk.console_no_auto_verbose=1 kasan=off loop.max_part=7 can.stats_timer=0 ftrace_dump_on_oops ufshcd-core.use_mcq_mode=n firmware_class.path=/vendor/firmware_mnt/image pcie_ports=compat disable_dma32=on";
 	};
 
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
@@ -32,6 +32,7 @@
 		ufshc1 = &ufshc_mem; /* Embedded UFS Slot */
 		mmc0 = &sdhc_1; /*SDC1 eMMC slot*/
 		mmc1 = &sdhc_2; /* SDC2 SD card slot */
+		spi1 = &qupv3_se7_spi;
 	};
 
 	cpus {
@@ -316,6 +317,16 @@
 	#size-cells = <2>;
 	ranges;
 
+	/*Bein modify by lct for BUGO19-1002 OTA enter dump at 20250410*/
+	rmtfs_mem: rmtfs_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		no-map;
+		size = <0x0 0x800000>;
+		alignment = <0x0 0x400000>;
+	};
+	/*End modify by lct for BUGO19-1002 OTA enter dump at 20250410*/
+
 	hyp_mem: hyp_region@80000000 {
 		no-map;
 		reg = <0x0 0x80000000 0x0 0x600000>;
@@ -354,7 +365,7 @@
 
 	cdsp_secure_heap_mem: cdsp_secure_heap_region@80c00000 {
 		no-map;
-		reg = <0x0 0x80c00000 0x0 0x1e00000>;
+		reg = <0x0 0x80c00000 0x0 0xf00000>;
 	};
 
 	pil_wlan_mem: wlan_region@86500000 {
@@ -364,32 +375,32 @@
 
 	pil_adsp_mem: adsp_region@86700000 {
 		no-map;
-		reg = <0x0 0x86700000 0x0 0x2000000>;
+		reg = <0x0 0x86700000 0x0 0x2600000>;
 	};
 
-	pil_cdsp_mem: cdsp_region@88700000 {
+	pil_cdsp_mem: cdsp_region@88d00000 {
 		no-map;
-		reg = <0x0 0x88700000 0x0 0x1e00000>;
+		reg = <0x0 0x88d00000 0x0 0x1e00000>;
 	};
 
-	pil_video_mem: video_region@8a500000 {
+	pil_video_mem: video_region@8ab00000 {
 		no-map;
-		reg = <0x0 0x8a500000 0x0 0x700000>;
+		reg = <0x0 0x8ab00000 0x0 0x700000>;
 	};
 
-	pil_ipa_fw_mem: ipa_fw_region@8ac00000 {
+	pil_ipa_fw_mem: ipa_fw_region@8b200000 {
 		no-map;
-		reg = <0x0 0x8ac00000 0x0 0x10000>;
+		reg = <0x0 0x8b200000 0x0 0x10000>;
 	};
 
-	pil_ipa_gsi_mem: ipa_gsi_region@8ac10000 {
+	pil_ipa_gsi_mem: ipa_gsi_region@8b210000 {
 		no-map;
-		reg = <0x0 0x8ac10000 0x0 0xa000>;
+		reg = <0x0 0x8b210000 0x0 0xa000>;
 	};
 
-	pil_gpu_micro_code_mem: gpu_microcode_region@8ac1a000 {
+	pil_gpu_micro_code_mem: gpu_microcode_region@8b21a000 {
 		no-map;
-		reg = <0x0 0x8ac1a000 0x0 0x2000>;
+		reg = <0x0 0x8b21a000 0x0 0x2000>;
 	};
 
 	pil_mpss_wlan_mem: mpsswlan_region@8b800000 {
@@ -414,7 +425,7 @@
 
 	trusted_apps_mem: trusted_apps_region@c1800000 {
 		no-map;
-		reg = <0x0 0xc1800000 0x0 0x3900000>;
+		reg = <0x0 0xc1800000 0x0 0x3F50000>;
 	};
 
 	secure_display_memory: secure_display_region {
@@ -438,11 +449,12 @@
 		size = <0 0x1000000>;
 	};
 
-	qcom: ramoops {
+	ramoops_mem: ramoops@d0000000 {
 		compatible = "ramoops";
 		reg = <0x0 0xd0000000 0x0 0x200000>;
-		pmsg-size = <0x200000>;
-		mem-type = <2>;
+        record-size = <0x40000>;
+		pmsg-size = <0x100000>;
+        console-size = <0x80000>;
 	};
 
 	/* global autoconfigured region for contiguous allocations */
@@ -468,7 +480,7 @@
 		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
 		reusable;
 		alignment = <0x0 0x400000>;
-		size = <0x0 0xc00000>;
+		size = <0x0 0x1400000>;
 	};
 
 	qseecom_ta_mem: qseecom_ta_region {
@@ -476,7 +488,7 @@
 		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
 		reusable;
 		alignment = <0x0 0x400000>;
-		size = <0x0 0xc00000>;
+		size = <0x0 0x1000000>;
 	};
 
 	memshare_mem: memshare_region {
@@ -1108,7 +1120,7 @@
 				compatible = "qcom,msm-cdsprm-rpmsg";
 				qcom,glink-channels = "cdsprmglink-apps-dsp";
 				qcom,intents = <0x20 12
-						0xF00 12>;
+					0xF00 12>;
 
 				msm_cdsp_rm: qcom,msm_cdsp_rm {
 					compatible = "qcom,msm-cdsp-rm";
@@ -1825,6 +1837,13 @@
 		nvmem-cell-names = "boot_conf";
 		boot_device_type = <0x0>;
 
+		/*
+		 change the state of ufs
+		 System PM level[3]=> dev_state[SLEEP]link_state[HIBERNB]
+		 System PM level[5]=> dev_state[POWERDOWN]link_state[OFF]*/
+		spm-level = <3>;
+		rpm-level = <3>;
+
 		clock-names =
 			"core_clk",
 			"bus_aggr_clk",
@@ -2076,6 +2095,10 @@
 	};
 
 	thermal_zones: thermal-zones {};
+
+	thermal_message: thermal-message {
+		board-sensor = "VIRTUAL-SENSOR";
+	};
 };
 
 &firmware {
@@ -2200,6 +2223,41 @@
 		status = "disabled";
 		compatible = "qcom,fsa4480-i2c";
 		reg = <0x42>;
+	};
+
+	nfc@28 {
+		clock-frequency = <400000>;
+		status = "ok";
+		compatible = "tms,nfc";
+		reg = <0x28>;
+		tms,device-name   = "tms_nfc";
+		tms,device-count  = <1>;
+		tms,irq-gpio      = <&tlmm 9 0x00>;
+		tms,ven-gpio      = <&tlmm 6 0x00>;
+		tms,download-gpio = <&tlmm 8 0x00>;
+
+		nxp,sn-ven-rstn   = <&tlmm 6 0x00>;
+		nxp,sn-dwl-req    = <&tlmm 8 0x00>;
+		nxp,sn-irq        = <&tlmm 9 0x00>;
+	};
+};
+
+&qupv3_se2_spi {
+	status = "ok";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	ese@0 {
+		status = "ok";
+		compatible = "tms,ese";
+		reg = <0>;
+		spi-max-frequency = <8000000>;
+
+		tms,device-name    = "tms_ese";
+		tms,device-count   = <1>;
+		//tms,reset-gpio     = <&tlmm 0 1>;
+
+		//indept_se_support; // Independt SE support feature
 	};
 };
 

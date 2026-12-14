@@ -77,11 +77,12 @@
 			interrupt-parent = <&intc>;
 
 			interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH>;
-			usb-phy = <&usb2_phy0>, <&usb_qmp_dp_phy>;
+			usb-phy = <&usb2_phy0>, <&usb_nop_phy>;
 			tx-fifo-resize;
 			snps,disable-clk-gating;
 			snps,is-utmi-l1-suspend;
 			snps,usb2-gadget-lpm-disable;
+			snps,usb2-lpm-disable;
 			snps,dis-u1-entry-quirk;
 			snps,dis-u2-entry-quirk;
 			snps,dis_u2_susphy_quirk;
@@ -89,7 +90,7 @@
 			snps,has-lpm-erratum;
 			snps,hird-threshold = /bits/ 8 <0x10>;
 			snps,usb3_lpm_capable;
-			maximum-speed = "super-speed";
+			maximum-speed = "high-speed";
 			dr_mode = "peripheral";
 			usb-role-switch;
 		};
@@ -115,9 +116,9 @@
 		resets = <&gcc GCC_QUSB2PHY_PRIM_BCR>;
 		reset-names = "phy_reset";
 		qcom,param-override-seq =
-			<0xa6 0x6c	/* override_x0 */
-			 0x85 0x70	/* override_x1 */
-			 0x16 0x74>;	/* override x2 */
+			<0xa7 0x6c	/* override_x0 */
+			 0x1f 0x70	/* override_x1 */
+			 0x1e 0x74>;	/* override x2 */
 	};
 
 	/* Primary USB port related QMP USB DP Combo PHY */
@@ -125,6 +126,7 @@
 		compatible = "qcom,usb-ssphy-qmp-dp-combo";
 		reg = <0x1630000 0x3000>;
 		reg-names = "qmp_phy_base";
+		status = "disabled";
 		vdd-supply = <&L18A>;
 		qcom,vdd-voltage-level = <0 880000 880000>;
 		core-supply = <&L4A>;
@@ -306,6 +308,7 @@
 
 	usb_nop_phy: usb_nop_phy {
 		compatible = "usb-nop-xceiv";
+		status = "okay";
 	};
 
 	usb_audio_qmi_dev {

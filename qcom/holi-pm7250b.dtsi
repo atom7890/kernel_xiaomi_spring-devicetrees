@@ -37,7 +37,7 @@
 };
 
 &thermal_zones {
-	chg-skin-therm {
+	quietAP-therm {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
 		thermal-sensors = <&pm7250b_adc_tm 0>;

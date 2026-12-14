@@ -172,7 +172,7 @@
 				<&gpi_dma0 1 2 1 64 0>;
 			dma-names = "tx", "rx";
 			spi-max-frequency = <50000000>;
-			status = "disabled";
+			status = "ok";
 		};
 	};
 
@@ -306,6 +306,29 @@
 			status = "disabled";
 		};
 
+		/* IR Bringup */
+		qupv3_se7_spi: spi@4C84000 {
+			compatible = "qcom,spi-geni";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0x4C84000 0x4000>;
+			reg-names = "se_phys";
+			clock-names = "se-clk", "m-ahb", "s-ahb";
+			clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>,
+				<&gcc GCC_QUPV3_WRAP_1_M_AHB_CLK>,
+				<&gcc GCC_QUPV3_WRAP_1_S_AHB_CLK>;
+			pinctrl-names = "default", "sleep";
+			pinctrl-0 = <&qupv3_se7_spi_active>;
+			pinctrl-1 = <&qupv3_se7_spi_sleep>;
+			interrupts = <GIC_SPI 508 IRQ_TYPE_LEVEL_HIGH>;
+			spi-max-frequency = <50000000>;
+			qcom,wrapper-core = <&qupv3_1>;
+			dmas = <&gpi_dma1 0 1 1 64 0>,
+				<&gpi_dma1 1 1 1 64 0>;
+			dma-names = "tx", "rx";
+			status = "disabled";
+		};
+
 		qupv3_se8_i2c: i2c@4c88000 {
 			compatible = "qcom,i2c-geni";
 			reg = <0x4c88000 0x4000>;
@@ -326,6 +349,7 @@
 				<&gpi_dma1 1 2 3 64 0>;
 			dma-names = "tx", "rx";
 			qcom,rtl_se;
+			qcom,bus-recovery;
 			status = "disabled";
 		};
 
@@ -349,7 +373,8 @@
 				<&gpi_dma1 1 4 3 64 0>;
 			dma-names = "tx", "rx";
 			qcom,shared;
-			status = "disabled";
+			status = "ok";
+			qcom,bus-recovery;
 		};
 	};
 };

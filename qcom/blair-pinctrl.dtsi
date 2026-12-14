@@ -7,7 +7,7 @@
 		#gpio-cells = <2>;
 		interrupt-controller;
 		#interrupt-cells = <2>;
-		qcom,gpios-reserved = <13 14 15 16 17 45 46 48 56 57>;
+		qcom,gpios-reserved = <48>;
 		wakeup-parent = <&mpm>;
 
 		qupv3_se0_i2c_pins: qupv3_se0_i2c_pins {
@@ -328,6 +328,34 @@
 			};
 		};
 
+		/* IR Bringup */
+		qupv3_se7_spi_pins: qupv3_se7_spi_pins {
+			qupv3_se7_spi_active: qupv3_se7_spi_active {
+				mux {
+					pins = "gpio27", "gpio28";
+					function = "qup11_f1";
+				};
+				config {
+					pins = "gpio27", "gpio28";
+					drive-strength = <6>;
+					bias-disable;
+				};
+			};
+			qupv3_se7_spi_sleep: qupv3_se7_spi_sleep {
+				mux {
+					pins = "gpio27", "gpio28";
+					function = "gpio";
+				};
+				config {
+					pins = "gpio27", "gpio28";
+					drive-strength = <6>;
+					/* bias-disable; */
+					bias-pull-down;
+					output-low;
+				};
+			};
+		};
+
 		qupv3_se8_i2c_pins: qupv3_se8_i2c_pins {
 			qupv3_se8_i2c_active: qupv3_se8_i2c_active {
 				mux {
@@ -559,6 +587,23 @@
 				drive-strength = <16>;
 				bias-disable;
 				output-low;
+			};
+		};
+
+		/* USB_CC_DIR pin */
+		usb_phy_ps: usb_phy_ps {
+			usb3phy_portselect_gpio: usb3phy_portselect_gpio {
+				mux {
+					pins = "gpio124";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio124";
+					drive-strength = <2>;
+					bias-pull-down;
+					input-enable;
+				};
 			};
 		};
 
