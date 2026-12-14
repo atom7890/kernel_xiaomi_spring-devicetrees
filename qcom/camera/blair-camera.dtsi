@@ -62,12 +62,12 @@
 	cam_flash_hwen_active: cam_flash_hwen_active {
 		/* HWEN */
 		mux {
-			pins = "gpio52";
+			pins = "gpio101", "gpio102";
 			function = "gpio";
 		};
 
 		config {
-			pins = "gpio52";
+			pins = "gpio101", "gpio102";
 			bias-disable; /* No PULL */
 			drive-strength = <2>; /* 2 MA */
 		};
@@ -76,12 +76,40 @@
 	cam_flash_hwen_suspend: cam_flash_hwen_suspend {
 		/* HWEN */
 		mux {
-			pins = "gpio52";
+			pins = "gpio101", "gpio102";
 			function = "gpio";
 		};
 
 		config {
-			pins = "gpio52";
+			pins = "gpio101", "gpio102";
+			bias-pull-down; /* PULL DOWN */
+			drive-strength = <2>; /* 2 MA */
+			output-low;
+		};
+	};
+
+	cam_sensor_rear0_vaf_active: cam_sensor_rear0_vaf_active {
+		mux {
+			pins = "gpio59";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio59";
+			bias-pull-up; /* PULL UP */
+			drive-strength = <2>; /* 2 MA */
+			output-high;
+		};
+	};
+
+	cam_sensor_rear0_vaf_suspend: cam_sensor_rear0_vaf_suspend {
+		mux {
+			pins = "gpio59";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio59";
 			bias-pull-down; /* PULL DOWN */
 			drive-strength = <2>; /* 2 MA */
 			output-low;
@@ -375,12 +403,12 @@
 	cam_sensor_rear1_reset_active: cam_sensor_rear1_reset_active {
 		/* RESET1 */
 		mux {
-			pins = "gpio35";
+			pins = "gpio47";
 			function = "gpio";
 		};
 
 		config {
-			pins = "gpio35";
+			pins = "gpio47";
 			bias-disable; /* No PULL */
 			drive-strength = <2>; /* 2 MA */
 		};
@@ -389,12 +417,12 @@
 	cam_sensor_rear1_reset_suspend: cam_sensor_rear1_reset_suspend {
 		/* RESET1 */
 		mux {
-			pins = "gpio35";
+			pins = "gpio47";
 			function = "gpio";
 		};
 
 		config {
-			pins = "gpio35";
+			pins = "gpio47";
 			bias-pull-down; /* PULL DOWN */
 			drive-strength = <2>; /* 2 MA */
 			output-low;
@@ -501,6 +529,7 @@
 	};
 
 	cam_csiphy0: qcom,csiphy0 {
+		shared-clks = <1 0 0 0>;
 		cell-index = <0>;
 		compatible = "qcom,csiphy-v1.2.1", "qcom,csiphy";
 		reg = <0x05C52000 0x2000>;
@@ -536,6 +565,7 @@
 	};
 
 	cam_csiphy1: qcom,csiphy1 {
+		shared-clks = <1 0 0 0>;
 		cell-index = <1>;
 		compatible = "qcom,csiphy-v1.2.1", "qcom,csiphy";
 		reg = <0x05C54000 0x2000>;
@@ -571,6 +601,7 @@
 	};
 
 	cam_csiphy2: qcom,csiphy2 {
+		shared-clks = <1 0 0 0>;
 		cell-index = <2>;
 		compatible = "qcom,csiphy-v1.2.1", "qcom,csiphy";
 		reg = <0x05C56000 0x2000>;
@@ -606,6 +637,7 @@
 	};
 
 	cam_csiphy3: qcom,csiphy3 {
+		shared-clks = <1 0 0 0>;
 		cell-index = <3>;
 		compatible = "qcom,csiphy-v1.2.1", "qcom,csiphy";
 		reg = <0x05C58000 0x2000>;
@@ -1444,6 +1476,7 @@
 	};
 
 	cam_tfe_tpg0: qcom,tpg0@5c66000 {
+		shared-clks = <1 0 0>;
 		cell-index = <0>;
 		compatible = "qcom,tpg101";
 		reg-names = "tpg0", "top";
@@ -1471,6 +1504,7 @@
 	};
 
 	cam_tfe_tpg1: qcom,tpg0@5c68000 {
+		shared-clks = <1 0 0>;
 		cell-index = <1>;
 		compatible = "qcom,tpg101";
 		reg-names = "tpg1", "top";
