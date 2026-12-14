@@ -249,6 +249,7 @@ BLAIR_BOARDS += \
 		 blair-qrd-overlay.dtbo \
 		 blair-cdp-overlay.dtbo \
 		 blair-atp-overlay.dtbo \
+		 spring-sm6375-overlay.dtbo \
 		 blair-mtp-usbc-overlay.dtbo \
 		 blair-mtp-nopmi-overlay.dtbo \
 		 blair-qrd-nopmi-overlay.dtbo
