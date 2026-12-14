@@ -249,7 +249,6 @@ BLAIR_BOARDS += \
 		 blair-qrd-overlay.dtbo \
 		 blair-cdp-overlay.dtbo \
 		 blair-atp-overlay.dtbo \
-		 spring-sm6375-stock-overlay.dtbo \
 		 blair-mtp-usbc-overlay.dtbo \
 		 blair-mtp-nopmi-overlay.dtbo \
 		 blair-qrd-nopmi-overlay.dtbo
@@ -263,11 +262,16 @@ APQ_BLAIR_BOARDS += \
 		 blairp-mtp-nopmi-overlay.dtbo \
 		 blairp-qrd-nopmi-overlay.dtbo
 
+# The spring overlay needs the techpack overlays merged into blair.dtb first, so it cannot be a
+# base+overlay composite like the boards above. It is built on its own and merged by merge_dtbs.py.
+SPRING_BOARDS += spring-sm6375-stock-overlay.dtbo
+
 blair-dtb-$(CONFIG_ARCH_BLAIR) += \
 	$(call add-overlays, $(BLAIR_BOARDS),$(BLAIR_BASE_DTB))\
 	$(call add-overlays, $(APQ_BLAIR_BOARDS),$(BLAIR_APQ_BASE_DTB))
-blair-overlays-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_BOARDS) $(APQ_BLAIR_BOARDS) $(BLAIR_BASE_DTB) $(BLAIR_APQ_BASE_DTB)
+blair-overlays-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_BOARDS) $(SPRING_BOARDS) $(APQ_BLAIR_BOARDS) $(BLAIR_BASE_DTB) $(BLAIR_APQ_BASE_DTB)
 dtb-y += $(blair-dtb-y)
+dtb-$(CONFIG_ARCH_BLAIR) += $(SPRING_BOARDS)
 
 HOLI_BASE_DTB += holi.dtb
 
@@ -765,5 +769,5 @@ dtb-y += $(sdmsteppeauto-dtb-y)
 
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
-subdir-y        += audio bt camera data display dsp eSE eva fingerprint graphics mm mmrm mm-sys nfc synx video wlan
+subdir-y        += audio bt camera data display dsp eSE eva fingerprint graphics mm mmrm mm-sys nfc video wlan
 clean-files     := *.dtb *.dtbo
